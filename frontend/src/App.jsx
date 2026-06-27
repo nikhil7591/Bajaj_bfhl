@@ -40,10 +40,30 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-surface-50 dark:bg-surface-950 transition-colors duration-300">
+    <div className="relative min-h-screen transition-colors duration-300">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute -top-28 -left-20 w-72 h-72 rounded-full bg-primary-300/40 dark:bg-primary-700/25 blur-3xl animate-drift" />
+        <div className="absolute top-40 -right-24 w-72 h-72 rounded-full bg-amber-400/30 dark:bg-rose-600/20 blur-3xl animate-drift" />
+      </div>
+
       <Header isDark={isDark} onToggleDark={toggleDark} />
 
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <main className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+        <section className="mesh-panel rounded-3xl border border-white/70 dark:border-surface-700/60 p-5 sm:p-6 shadow-xl shadow-surface-900/10 dark:shadow-black/30 animate-fade-in">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+            <div>
+              <p className="text-xs uppercase tracking-[0.22em] text-primary-700 dark:text-primary-300 font-semibold">Node Intelligence Console</p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-surface-900 dark:text-surface-50 leading-tight mt-1">
+                Map graph edges into trees,
+                <span className="text-primary-700 dark:text-primary-300"> spot cycles instantly.</span>
+              </h2>
+            </div>
+            <p className="text-sm max-w-sm text-surface-600 dark:text-surface-300">
+              Paste edge pairs, run analysis, and inspect hierarchy quality with invalid entry and duplicate tracking.
+            </p>
+          </div>
+        </section>
+
         {/* Error Toast */}
         {error && (
           <Toast
@@ -70,7 +90,7 @@ export default function App() {
 
         {/* Empty State */}
         {!result && !isLoading && !error && (
-          <div className="text-center py-16 animate-fade-in">
+          <div className="text-center py-14 mesh-panel border border-white/70 dark:border-surface-700/60 rounded-3xl animate-fade-in">
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-surface-100 dark:bg-surface-800 mb-4">
               <svg className="w-8 h-8 text-surface-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z" />
@@ -87,9 +107,9 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-surface-200 dark:border-surface-800 mt-auto">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <p className="text-center text-xs text-surface-400 dark:text-surface-500">
+      <footer className="mt-auto">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
+          <p className="text-center text-xs text-surface-500 dark:text-surface-400 tracking-wide">
             BFHL Graph Analyzer • Chitkara Full Stack Engineering Challenge
           </p>
         </div>

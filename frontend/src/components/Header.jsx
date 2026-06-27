@@ -5,24 +5,24 @@
  */
 export default function Header({ isDark, onToggleDark }) {
   return (
-    <header className="relative overflow-hidden border-b border-surface-200 dark:border-surface-700/50 bg-white/80 dark:bg-surface-900/80 backdrop-blur-xl sticky top-0 z-50">
+    <header className="overflow-hidden border-b border-surface-200/70 dark:border-surface-700/60 bg-white/55 dark:bg-surface-900/45 backdrop-blur-xl sticky top-0 z-50">
       {/* Gradient accent line */}
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary-500 via-primary-400 to-emerald-400" />
+      <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-primary-500 via-amber-400 to-rose-400" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-18 py-3">
           {/* Logo & Title */}
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center shadow-lg shadow-primary-500/25">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <div className="w-10 h-10 rounded-2xl bg-linear-to-br from-primary-500 to-primary-700 flex items-center justify-center shadow-lg shadow-primary-500/25 ring-1 ring-white/70 dark:ring-surface-700/70">
               <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
               </svg>
             </div>
             <div>
-              <h1 className="text-lg font-bold text-surface-900 dark:text-white tracking-tight">
+              <h1 className="text-lg sm:text-xl font-bold text-surface-900 dark:text-white tracking-tight">
                 BFHL Graph Analyzer
               </h1>
-              <p className="text-xs text-surface-500 dark:text-surface-400 -mt-0.5 hidden sm:block">
+              <p className="text-[11px] text-surface-600 dark:text-surface-400 tracking-[0.18em] uppercase -mt-0.5 hidden sm:block">
                 Hierarchical Node Processor
               </p>
             </div>
@@ -32,7 +32,7 @@ export default function Header({ isDark, onToggleDark }) {
           <button
             id="dark-mode-toggle"
             onClick={onToggleDark}
-            className="relative p-2.5 rounded-xl bg-surface-100 dark:bg-surface-800 hover:bg-surface-200 dark:hover:bg-surface-700 transition-all duration-200 group"
+            className="relative p-2.5 rounded-xl bg-white/80 dark:bg-surface-800/90 border border-surface-200 dark:border-surface-700 hover:bg-white dark:hover:bg-surface-700 transition-all duration-200 group shadow-sm"
             aria-label="Toggle dark mode"
           >
             {isDark ? (

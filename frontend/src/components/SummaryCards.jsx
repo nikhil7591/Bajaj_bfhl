@@ -52,8 +52,8 @@ export default function SummaryCards({ summary }) {
         <div
           key={card.label}
           className={`
-            relative overflow-hidden rounded-2xl border ${card.borderColor} 
-            bg-white dark:bg-surface-800/50 
+            relative overflow-hidden rounded-3xl border ${card.borderColor} 
+            mesh-panel
             p-5 animate-slide-up
             hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300
           `}
@@ -71,7 +71,7 @@ export default function SummaryCards({ summary }) {
                 {card.value}
               </p>
             </div>
-            <div className={`p-2.5 rounded-xl bg-gradient-to-br ${card.gradient} text-white shadow-lg`}>
+            <div className={`p-2.5 rounded-xl bg-linear-to-br ${card.gradient} text-white shadow-lg`}>
               {card.icon}
             </div>
           </div>

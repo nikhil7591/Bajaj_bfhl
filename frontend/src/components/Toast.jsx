@@ -32,7 +32,7 @@ export default function Toast({ message, type = 'error', onDismiss }) {
   const s = styles[type] || styles.error;
 
   return (
-    <div className={`flex items-center gap-3 p-4 rounded-xl border ${s.border} ${s.bg} animate-fade-in`} id="toast-notification">
+    <div className={`mesh-panel flex items-center gap-3 p-4 rounded-2xl border ${s.border} ${s.bg} animate-fade-in shadow-lg shadow-surface-900/8 dark:shadow-black/20`} id="toast-notification">
       {s.icon}
       <p className={`flex-1 text-sm font-medium ${s.text}`}>{message}</p>
       {onDismiss && (

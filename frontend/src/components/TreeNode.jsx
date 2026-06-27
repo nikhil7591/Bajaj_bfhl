@@ -28,7 +28,7 @@ export default function TreeNode({ name, children, depth = 0, isLast = true }) {
         {hasChildren ? (
           <button
             onClick={() => setIsExpanded(!isExpanded)}
-            className="w-5 h-5 flex items-center justify-center rounded-md hover:bg-surface-100 dark:hover:bg-surface-700 transition-colors"
+            className="w-5 h-5 flex items-center justify-center rounded-md hover:bg-white dark:hover:bg-surface-700 transition-colors"
           >
             <svg
               className={`w-3 h-3 text-surface-400 transition-transform duration-200 ${isExpanded ? 'rotate-90' : ''}`}
@@ -49,10 +49,10 @@ export default function TreeNode({ name, children, depth = 0, isLast = true }) {
           className={`
             inline-flex items-center px-2.5 py-1 rounded-lg text-sm font-semibold tracking-wide transition-all duration-150
             ${depth === 0
-              ? 'bg-gradient-to-r from-primary-500 to-primary-600 text-white shadow-sm shadow-primary-500/20'
+              ? 'bg-linear-to-r from-primary-600 to-primary-500 text-white shadow-sm shadow-primary-500/30'
               : hasChildren
-                ? 'bg-primary-50 dark:bg-primary-900/20 text-primary-700 dark:text-primary-300 border border-primary-200 dark:border-primary-800/50'
-                : 'bg-surface-100 dark:bg-surface-700/50 text-surface-600 dark:text-surface-300'
+                ? 'bg-primary-50/90 dark:bg-primary-900/25 text-primary-700 dark:text-primary-300 border border-primary-200/80 dark:border-primary-800/50'
+                : 'bg-white dark:bg-surface-700/60 text-surface-600 dark:text-surface-300 border border-surface-200/70 dark:border-surface-600/60'
             }
             group-hover:scale-105
           `}
