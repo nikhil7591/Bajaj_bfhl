@@ -9,7 +9,7 @@ import SummaryCards from './SummaryCards.jsx';
  * duplicate edges, and raw JSON response.
  */
 export default function ResultsDashboard({ result }) {
-  const [showJson, setShowJson] = useState(false);
+  const [showJson, setShowJson] = useState(true);
   const [copyStatus, setCopyStatus] = useState('');
 
   if (!result) return null;

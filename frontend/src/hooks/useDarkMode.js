@@ -1,15 +1,11 @@
 import { useState, useEffect } from 'react';
 
 /**
- * Custom hook for dark mode toggle with localStorage persistence.
+ * Custom hook for dark mode toggle.
+ * App always starts in light mode by default.
  */
 export function useDarkMode() {
-  const [isDark, setIsDark] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    const stored = localStorage.getItem('bhfl-dark-mode');
-    if (stored !== null) return stored === 'true';
-    return false;
-  });
+  const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -18,7 +14,6 @@ export function useDarkMode() {
     } else {
       root.classList.remove('dark');
     }
-    localStorage.setItem('bhfl-dark-mode', isDark.toString());
   }, [isDark]);
 
   const toggle = () => setIsDark((prev) => !prev);
