@@ -11,8 +11,29 @@ const app = express();
 app.use(helmet());
 app.use(morgan('dev'));
 
-// Enable CORS globally for all origins (evaluator calls from another origin)
-app.use(cors());
+// Configure CORS from env for deployment (Render backend + Vercel frontend)
+const corsOrigin = process.env.CORS_ORIGIN || '*';
+const allowedOrigins = corsOrigin
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      // Allow non-browser clients and same-origin requests
+      if (!origin) {
+        return callback(null, true);
+      }
+
+      if (allowedOrigins.includes('*') || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      return callback(new Error('CORS: Origin not allowed'));
+    },
+  })
+);
 
 // Body parsing
 app.use(express.json({ limit: '1mb' }));
